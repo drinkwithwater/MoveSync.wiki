@@ -62,9 +62,13 @@
 		fakeFrame=20                    --
 		v=msg.v                         -- 更新单位移动速度向量
     
-	UIFrameUpdate(dt):                  -- 客户端渲染帧调用
-		pos+=v*dt+offset/fakeFrame      -- 单位移动
-		fakeFrame--
+	UIFrameUpdate(dt):                      -- 客户端渲染帧调用
+		if fakeFrame>0:
+			pos+=v*dt+offset/fakeFrame      -- 单位移动
+			fakeFrame--
+		else:
+			pos+=v*dt               -- 单位移动
+
 
 
 
