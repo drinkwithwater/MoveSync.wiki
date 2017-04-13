@@ -10,29 +10,29 @@
 
 ### 服务器端行为的伪代码：
 
-global pos                          -- 单位的位置(pos.x,pos.y)
-global v                            -- 单位的移动速度向量(v.x,v.y)
+	global pos                          -- 单位的位置(pos.x,pos.y)
+	global v                            -- 单位的移动速度向量(v.x,v.y)
 
-LogicFrameUpdate(dt):               -- 服务器端逻辑帧调用，比如每秒5次
-	pos.x+=v.x*dt               -- 计算单位的移动
-	pos.y+=v.y*dt
-	v=UpdateVectorFromMessage() -- 在移动结束后，对客户端的操作消息进行解析，获取到新的移动速度向量
-	SendMessage(pos,v)          -- 把单位的位置和移动速度向量发送给客户端
+	LogicFrameUpdate(dt):               -- 服务器端逻辑帧调用，比如每秒5次
+		pos.x+=v.x*dt               -- 计算单位的移动
+		pos.y+=v.y*dt
+		v=UpdateVectorFromMessage() -- 在移动结束后，对客户端的操作消息进行解析，获取到新的移动速度向量
+		SendMessage(pos,v)          -- 把单位的位置和移动速度向量发送给客户端
 
 基于此，在服务器端的单位移动大致如图：
 TODO
 
 ### 客户端行为的伪代码：
 
-global pos                       -- 单位的位置
-global v                         -- 单位的移动速度向量
+	global pos                       -- 单位的位置
+	global v                         -- 单位的移动速度向量
 
-OnMessage(msg):                  -- 客户端收到服务器端消息的调用 
-	pos=msg.pos              -- 更新单位位置
-	v=msg.v                  -- 更新单位移动速度向量
+	OnMessage(msg):                  -- 客户端收到服务器端消息的调用 
+		pos=msg.pos              -- 更新单位位置
+		v=msg.v                  -- 更新单位移动速度向量
 
-UIFrameUpdate(dt):           -- 客户端渲染帧调用
-	pos+=v*dt                -- 单位移动
+	UIFrameUpdate(dt):           -- 客户端渲染帧调用
+		pos+=v*dt                -- 单位移动
 
 基于此，在客户端的单位移动大致如图：
 TODO
@@ -49,18 +49,18 @@ TODO
 
 更改客户端逻辑如下：
 
-global pos                              -- 单位的位置
-global v                                -- 单位的移动速度向量
-global offset                           -- 
-global fakeFrame                        --
-OnMessage(msg):                         -- 客户端收到服务器端消息的调用 
-	offset=msg.pos-pos              --
-	fakeFrame=20                    --
-	v=msg.v                         -- 更新单位移动速度向量
+	global pos                              -- 单位的位置
+	global v                                -- 单位的移动速度向量
+	global offset                           -- 
+	global fakeFrame                        --
+	OnMessage(msg):                         -- 客户端收到服务器端消息的调用 
+		offset=msg.pos-pos              --
+		fakeFrame=20                    --
+		v=msg.v                         -- 更新单位移动速度向量
     
-UIFrameUpdate(dt):                  -- 客户端渲染帧调用
-	pos+=v*dt+offset/fakeFrame      -- 单位移动
-	fakeFrame--
+	UIFrameUpdate(dt):                  -- 客户端渲染帧调用
+		pos+=v*dt+offset/fakeFrame      -- 单位移动
+		fakeFrame--
 
 
 
