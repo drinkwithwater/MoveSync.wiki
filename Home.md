@@ -14,8 +14,7 @@
 	global v                            -- 单位的移动速度向量(v.x,v.y)
 
 	LogicFrameUpdate(dt):               -- 服务器端逻辑帧调用，比如每秒5次
-		pos.x+=v.x*dt               -- 计算单位的移动
-		pos.y+=v.y*dt
+		pos+=v*dt                   -- 计算单位的移动
 		v=UpdateVectorFromMessage() -- 在移动结束后，对客户端的操作消息进行解析，获取到新的移动速度向量
 		SendMessage(pos,v)          -- 把单位的位置和移动速度向量发送给客户端
 
@@ -31,7 +30,7 @@
 		pos=msg.pos              -- 更新单位位置
 		v=msg.v                  -- 更新单位移动速度向量
 
-	UIFrameUpdate(dt):           -- 客户端渲染帧调用
+	UIFrameUpdate(dt):               -- 客户端渲染帧调用
 		pos+=v*dt                -- 单位移动
 
 基于此，在客户端的单位移动大致如图：
