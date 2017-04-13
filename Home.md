@@ -20,7 +20,7 @@
 		SendMessage(pos,v)          -- 把单位的位置和移动速度向量发送给客户端
 
 基于此，在服务器端的单位移动大致如图：
-TODO
+![](https://github.com/drinkwithwater/MoveSync/blob/master/image/back.png)
 
 ### 3)客户端行为的伪代码（初版）：
 
@@ -35,7 +35,7 @@ TODO
 		pos+=v*dt                -- 单位移动
 
 基于此，在客户端的单位移动大致如图：
-TODO
+![](https://github.com/drinkwithwater/MoveSync/blob/master/image/front1.png)
 
 ### 4)显然，在这种机制之下：
 
@@ -45,7 +45,7 @@ TODO
 
 所以在这个时候，我们想到了一个绝妙的点子来解决这个问题：
 实际上，网络不稳定导致的移动不连续，源自于单位位置突然的偏移量，因为客户端的pos直接被赋值为服务器端消息中的pos，如图中的虚线所示：
-TODO
+![](https://github.com/drinkwithwater/MoveSync/blob/master/image/front2.png)
 
 那么，我们只需要将这个突然的偏移量分散到后续的若干帧当中即可。
 
