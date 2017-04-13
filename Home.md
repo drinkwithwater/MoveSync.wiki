@@ -19,7 +19,7 @@
 		v=UpdateVectorFromMessage() -- 在移动结束后，对客户端的操作消息进行解析，获取到新的移动速度向量
 		SendMessage(pos,v)          -- 把单位的位置和移动速度向量发送给客户端
 
-基于此，在服务器端的单位移动大致如图：
+基于此，在服务器端的单位移动效果大致如图：
 
 ![](https://github.com/drinkwithwater/MoveSync/blob/master/image/back.png)
 
