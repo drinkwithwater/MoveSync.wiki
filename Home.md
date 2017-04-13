@@ -49,7 +49,7 @@
 ![](https://github.com/drinkwithwater/MoveSync/blob/master/image/front2.png)
 
 
-所以针对这种情况，我们将这个突然的偏移量分散到后续的若干帧当中即可。
+所以针对这种情况，我们将这个突然的偏移量分散到后续的若干帧或若干秒（比如20帧）当中即可。
 
 更改客户端逻辑如下：
 
@@ -64,7 +64,7 @@
     
 	UIFrameUpdate(dt):                      -- 客户端渲染帧调用
 		if fakeFrame>0:
-			pos+=v*dt+offset/fakeFrame      -- 单位移动
+			pos+=v*dt+offset/20     -- 单位移动
 			fakeFrame--
 		else:
 			pos+=v*dt               -- 单位移动
