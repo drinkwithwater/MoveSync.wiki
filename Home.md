@@ -35,7 +35,7 @@
 	UIFrameUpdate(dt):               -- 客户端渲染帧调用
 		pos+=v*dt                -- 单位移动
 
-基于此，在客户端的单位移动大致如图：
+基于此，在客户端的单位移动效果大致如图：
 
 ![](https://github.com/drinkwithwater/MoveSync/blob/master/image/front1.png)
 
