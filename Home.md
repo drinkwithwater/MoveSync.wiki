@@ -62,8 +62,9 @@
 	global v                                -- 单位的移动速度向量
 	global offset                           -- 与服务器消息中的单位位置之间的偏移量
 	global fakeFrame                        -- 剩余的偏移帧数
+
 	OnMessage(msg):                         -- 客户端收到服务器端消息的调用 
-		offset=msg.pos-pos              -- 每次收到位置消息之后重置偏移量与剩余偏移帧数
+		offset=msg.pos-pos              -- 每次收到位置消息之后更新偏移量与剩余偏移帧数
 		fakeFrame=120                   -- 根据偏移量分散时间120帧设置fakeFrame
 		v=msg.v                         -- 更新单位移动速度向量
     
