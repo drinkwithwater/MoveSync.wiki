@@ -60,7 +60,7 @@
 
 	global pos                              -- 单位的位置
 	global v                                -- 单位的移动速度向量
-	global offset                           -- 与服务器消息中的单位位置之间的偏移量
+	global offset                           -- 与服务器消息中的单位位置之间的偏移量(offset.x,offset.y)
 	global fakeFrame                        -- 剩余的偏移帧数
 
 	OnMessage(msg):                         -- 客户端收到服务器端消息的调用 
