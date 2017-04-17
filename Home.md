@@ -17,8 +17,7 @@
 	global v                            -- 单位的移动速度向量(v.x,v.y)
 
 	LogicFrameUpdate(dt):               -- 服务器端逻辑帧调用，比如每秒5次
-		if v!=(0,0):                -- 如果用户尚未停止移动
-			pos+=v*dt           -- 计算单位的移动
+		pos+=v*dt                   -- 计算单位的移动
 		v=UpdateVectorFromMessage() -- 在移动结束后，对客户端的操作消息进行解析，获取到新的移动速度向量。实际上是v.x,v.y=(direct==(0,0)?(0,0):speed*cos(direct.x/(direct.x^2+direct.y^2)^0.5),speed*sin(direct.y/(direct.x^2+direct.y^2)^0.5))
 		SendMessage(pos,v)          -- 把单位的位置和移动速度向量发送给客户端
 
