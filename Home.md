@@ -42,7 +42,7 @@
 
 ![](https://github.com/drinkwithwater/MoveSync/blob/master/image/front1.png)
 
-显然，在以上机制之下：
+显然，在此机制之下：
 
 ①如果网络不稳定，那么服务器端有可能快于或慢于客户端的展示，客户端将不会是连续的效果，而是如上图那样的间断移动，在游戏中会呈现出一跳一跳的样子。
 
